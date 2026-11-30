@@ -21,4 +21,10 @@ class EvaluadorInasistenciaTest {
 void noActivaAlertaPorInasistenciaCuandoNoHayClases() {
     assertFalse(evaluador.evaluarAlertaRoja(0, 0));
 }
+
+    @Test
+void noActivaAlertaPorInasistenciaCuandoNoHayClases() {
+    assertFalse(evaluador.evaluarAlertaRoja(0, 0));
+}
+    
 }
