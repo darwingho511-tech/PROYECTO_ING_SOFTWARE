@@ -1,4 +1,4 @@
-package co.edu.uniajc.sate.evaluador;
+package co.edu.uniajc.sate.service;
 
 public class EvaluadorInasistencia {
     public boolean evaluarAlertaRoja(int totalClases, int inasistencias) {
