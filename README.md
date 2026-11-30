@@ -28,7 +28,7 @@ Una estudiante tiene un promedio de **3.2** y ha faltado a **4 de sus 20 clases*
 
 Ese es el problema que aborda **SATE-UNIAJC**. Cuando la asistencia y las notas se revisan manualmente en hojas de cálculo, una señal de riesgo puede llegar tarde a quien debe intervenir. El proyecto busca ayudar a los directores de programa a identificar a los estudiantes que necesitan acompañamiento y facilitar la coordinación con docentes y consejeros.
 
-**Versión actual:** aplicación de consola en Java 17. Busca estudiantes por ID, evalúa su promedio y asistencia, y muestra la alerta correspondiente. Los datos se conservan en memoria durante la ejecución.
+**Versión actual:** SATE se puede probar desde la consola o mediante una API HTTP local. La API recibe el ID de un estudiante, el total de clases y las inasistencias, y devuelve el resultado en JSON. Los estudiantes se almacenan en memoria durante la ejecución.
 
 ## Probar la demo
 
@@ -56,6 +56,29 @@ Ana - Resultado: ROJA
    ```bash
    java -jar proyecto-ing-software-1.0-SNAPSHOT.jar
    ```
+## Probar la API HTTP
+
+Desde la carpeta que contiene `pom.xml`, compila el proyecto e inicia el servidor:
+
+```bash
+mvn clean package
+java -cp target/proyecto-ing-software-1.0-SNAPSHOT.jar co.edu.uniajc.sate.controller.AlertaHttpServer
+```
+
+Deja el servidor abierto. En una segunda terminal de Codespaces, envía esta solicitud:
+
+```bash
+curl -i -X POST 'http://127.0.0.1:8080/api/evaluaciones?idEstudiante=1&totalClases=20&inasistencias=4'
+```
+
+El estudiante con ID `1` es Ana y su promedio es **3.2**. Cambia únicamente el valor de `inasistencias` para comprobar el límite:
+
+| Solicitud | Respuesta esperada | Motivo |
+|---|---|---|
+| `inasistencias=4` | `200 OK` · `ROJA` | 4 de 20 clases equivalen al 20 %, por encima del límite. |
+| `inasistencias=3` | `200 OK` · `AMARILLA` | 3 de 20 equivalen exactamente al 15 %. La alerta amarilla se debe al promedio. |
+
+El puerto se configura en `src/main/resources/application.properties`. Para detener el servidor, pulsa `Ctrl+C` en la primera terminal.
 
 ## Reglas de alerta
 
