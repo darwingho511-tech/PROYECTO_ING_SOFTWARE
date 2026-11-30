@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EstudianteRepositoryTest {
-    private final EstudianteRepository repositorio = new EstudianteRepository();
+    private final EstudianteRepository repositorio = new EstudianteRepositoryEnMemoria();
 
     @Test
     void encuentraAlEstudianteGuardadoPorSuId() {
