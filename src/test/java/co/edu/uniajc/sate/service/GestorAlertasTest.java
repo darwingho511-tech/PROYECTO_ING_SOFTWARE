@@ -17,22 +17,27 @@ class GestorAlertasTest {
     }
 
     @Test
-    void generaRojaPorPromedioBajoAunqueAsistaASiempre() {
-        assertEquals("ROJA", evaluar(2.9, 0).orElseThrow().getTipoAlerta());
+    void generaAmarillaConPromedioInferiorATres() {
+        assertEquals("AMARILLA", evaluar(2.9, 0).orElseThrow().getTipoAlerta());
     }
 
     @Test
-    void mantieneAmarillaConQuincePorCientoDeInasistencia() {
-        assertEquals("AMARILLA", evaluar(3.2, 3).orElseThrow().getTipoAlerta());
+    void promedioExactamenteTresQuedaSinAlertaConAsistenciaCompleta() {
+        assertTrue(evaluar(3.0, 0).isEmpty());
     }
 
     @Test
-    void priorizaRojaCuandoLaInasistenciaSuperaElLimite() {
-        assertEquals("ROJA", evaluar(3.2, 4).orElseThrow().getTipoAlerta());
+    void quincePorCientoExactoQuedaSinAlertaConBuenPromedio() {
+        assertTrue(evaluar(4.0, 3).isEmpty());
     }
 
     @Test
-    void noGeneraAlertaConBuenPromedioYAsistenciaCompleta() {
-        assertTrue(evaluar(4.2, 0).isEmpty());
+    void generaRojaAlSuperarElQuincePorCientoDeInasistencia() {
+        assertEquals("ROJA", evaluar(4.0, 4).orElseThrow().getTipoAlerta());
+    }
+
+    @Test
+    void priorizaRojaCuandoCoincidenAmbasCondiciones() {
+        assertEquals("ROJA", evaluar(2.9, 4).orElseThrow().getTipoAlerta());
     }
 }
