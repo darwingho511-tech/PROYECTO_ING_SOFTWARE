@@ -1,86 +1,142 @@
-# Nombre del equipo System 4
+<p align="center">
+  <img src="assets/logo.png" width="160" alt="Logo del equipo System 4">
+</p>
 
-[![Integración continua](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml)
-[![Entrega continua](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml)
+<h1 align="center">SATE-UNIAJC</h1>
 
+<p align="center">
+  <strong>Sistema de Alertas Tempranas y Acompañamiento Estudiantil</strong><br>
+  System 4 · Ingeniería de Software I<br>
+  Institución Universitaria Antonio José Camacho · Cali, Colombia
+</p>
 
-Logo de equipo:
+<p align="center">
+  <a href="https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml"><img src="https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml/badge.svg?branch=main" alt="Estado de integración continua"></a>
+  <a href="https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml"><img src="https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml/badge.svg?branch=main" alt="Estado de entrega continua"></a>
+</p>
 
-<img width="350" height="350" alt="logo github" src="https://github.com/user-attachments/assets/11d4ceae-76e1-4f75-a016-0a6f5e7ef6e0" />
+<p align="center">
+  <a href="#probar-la-demo">Probar la demo</a> ·
+  <a href="#reglas-de-alerta">Reglas de alerta</a> ·
+  <a href="#arquitectura">Arquitectura</a> ·
+  <a href="#documentación">Documentación</a>
+</p>
 
-SATE-UNIAJC
-Para consolidar los aprendizajes prácticos de Ingeniería de Software I de manera profesional, durante el semestre todos los equipos Scrum constituidos desarrollarán el proyecto: SATE-UNIAJC: Sistema de Alertas Tempranas y Acompañamiento Estudiantil. Este sistema responde a una necesidad crítica de retención estudiantil en la institución, sustituyendo el monitoreo manual de bajo impacto de la Decanatura.
+## El proyecto
 
-Fórmula de Negocio (Product Vision Statement):
+Una estudiante tiene un promedio de **3.2** y ha faltado a **4 de sus 20 clases**. ¿Qué alerta debería recibir? SATE evalúa ambos datos y genera una **alerta roja**: su inasistencia llegó al 20 % y superó el umbral del 15 %.
 
-Para los Directores de Programa de Ingeniería de la UNIAJC, el sistema SATE-UNIAJC es una plataforma de software web de gestión académica que automatiza la detección temprana de estudiantes en riesgo de deserción y el agendamiento de tutorías. A diferencia del reporte manual tardío actual en plantillas de Excel, nuestro producto provee alertas tempranas en tiempo real y un flujo de comunicación bidireccional ágil entre estudiantes, docentes y consejeros académicos.
+Ese es el problema que aborda **SATE-UNIAJC**. Cuando la asistencia y las notas se revisan manualmente en hojas de cálculo, una señal de riesgo puede llegar tarde a quien debe intervenir. El proyecto busca ayudar a los directores de programa a identificar a los estudiantes que necesitan acompañamiento y facilitar la coordinación con docentes y consejeros.
 
-Módulos del Sistema Requeridos (Alcance Global): 1. Módulo de Registro Académico: Interfaz y API para que docentes registren asistencia clase a clase y carguen
+**Versión actual:** aplicación de consola en Java 17. Busca estudiantes por ID, evalúa su promedio y asistencia, y muestra la alerta correspondiente. Los datos se conservan en memoria durante la ejecución.
 
-notas parciales.
+## Probar la demo
 
-2. Motor de Reglas de Alerta: Algoritmo configurable que dispara alertas automáticas por colores: Alerta Roja (inasistencia > 15% o promedio < 3.0); Alerta Amarilla (promedio entre 3.0 y 3.4).
+### Opción 1 · Ejecutar desde el código
 
-3. Portal de Acompañamiento: Agendamiento automatizado de tutorías académicas con docentes y citas psicopedagógicas con Bienestar Estudiantil.
-
-4. Dashboard Analítico: Visualizaciones gráficas para Directores de Programa para inspeccionar la tasa de deserción proyectada por cohorte y la efectividad de las tutorías.
-
-Nuestra visión como equipo (Siystem 4):
-Queremos crear una herramienta sencilla y útil que ayude a que ningún estudiante de la UNIAJC se quede sin apoyo cuando lo necesite. Como grupo, nuestro objetivo es aprender a trabajar como un equipo real de desarrollo y entregar un sistema bien hecho del que nos sintamos orgullosos.
-
-Historias de Usuario
-
-HU-01
-Como usuario del sistema, quiero iniciar sesión con mi correo institucional y contraseña, para acceder a mis funciones según mi rol (Docente, Estudiante, Director)
-
-HU-02
-Como usuario, quiero recuperar mi contraseña mediante un token enviado a mi correo, para restablecer mi acceso en caso de olvido.
-
-HU-03
-Como administrador, quiero gestionar los roles y permisos de los usuarios, para garantizar la seguridad del sistema.
-
-HU-04
-Como docente, quiero registrar la asistencia diaria de mis clases, para llevar el control en tiempo real de las inasistencias.
-
-HU-05
-Como docente, quiero registrar las calificaciones parciales de las asignaturas, para actualizar el rendimiento académico.
-
-HU-06
-Como director de programa, quiero visualizar alertas rojas cuando un estudiante supere el 15% de inasistencias, para intervenir preventivamente.
-
-HU-07 
-Como director de programa, quiero recibir una alerta amarilla cuando un estudiante tenga un promedio entre 3.0 y 3.4, inclusive, y su inasistencia no supere el 15 %, para citarlo a asesoría académica.
-
-HU-08 
-Como estudiante en riesgo, quiero solicitar una tutoría académica desde el portal móvil, para recibir apoyo antes de los parciales.
-
-HU-09
-Como tutor/psicólogo, quiero agendar y confirmar citas de acompañamiento, para hacer seguimiento a los estudiantes asignados. 
-
-HU-10
-Como director, quiero exportar reportes estadísticos de retención y deserción en PDF/Excel, para presentar a la Decanatura. 
-
-<img width="382" height="382" alt="Caso Sate-uniajc" src="https://github.com/user-attachments/assets/ca874b05-2c97-428c-8181-1b86f39a5133" />
-<img width="758" height="577" alt="Diagrama de actividades drawio" src="https://github.com/user-attachments/assets/748088bc-9888-43cc-ac3f-f37d63fcdf10" />
-
-## Cómo probar y ejecutar SATE-UNIAJC
-
-Desde la carpeta que contiene `pom.xml`, usa Java 17 y Maven para ejecutar
-las pruebas y generar el JAR:
+Con **Java 17 y Maven** instalados, abre una terminal en la carpeta que contiene `pom.xml` y ejecuta:
 
 ```bash
 mvn clean package
-```
-
-Ejecuta la demostración por consola:
-
-```bash
 java -jar target/proyecto-ing-software-1.0-SNAPSHOT.jar
 ```
 
-La salida esperada es `Ana - Resultado: ROJA`. Ana faltó a 4 de 20 clases:
-su 20 % de inasistencia supera el umbral del 15 %.
+La demostración evalúa el caso de Ana y muestra:
 
-Los escenarios de aceptación y los diagramas se encuentran en
-[Casos de uso](docs/casos_uso.md).
+```text
+Ana - Resultado: ROJA
+```
 
+### Opción 2 · Descargar el JAR compilado
+
+1. Abre [Entrega continua en GitHub Actions](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml).
+2. Entra en una ejecución exitosa y descarga **sate-uniajc** desde **Artifacts**.
+3. Extrae el ZIP. Desde la carpeta que contiene el JAR, ejecuta:
+
+   ```bash
+   java -jar proyecto-ing-software-1.0-SNAPSHOT.jar
+   ```
+
+## Reglas de alerta
+
+| Resultado | ¿Cuándo se genera? | Ejemplo |
+|---|---|---|
+| 🔴 **Roja** | La inasistencia supera el 15 % **o** el promedio es inferior a 3.0. | Promedio de 2.9, incluso con asistencia completa. |
+| 🟡 **Amarilla** | El promedio está entre 3.0 y 3.4, inclusive, y la inasistencia es de hasta el 15 %. | Promedio de 3.2 y 3 faltas en 20 clases. |
+| **Sin alerta** | El estudiante queda fuera de las dos condiciones anteriores. | Promedio de 4.2 y asistencia completa. |
+
+**El límite importa.** Con promedio de 3.2, faltar a **3 de 20 clases** equivale exactamente al 15 % y produce una alerta amarilla por rendimiento. Con **4 faltas**, la inasistencia sube al 20 % y la alerta roja tiene prioridad.
+
+## Alcance del proyecto
+
+| Módulo | Objetivo | Avance en esta versión |
+|---|---|---|
+| Registro académico | Registrar asistencia por clase y cargar notas parciales. | Existen los modelos de estudiante y asistencia. La captura desde la web está prevista. |
+| Motor de alertas | Detectar riesgo por promedio o inasistencia. | Implementado en Java y cubierto por pruebas unitarias. |
+| Portal de acompañamiento | Solicitar tutorías y agendar citas con Bienestar Estudiantil. | Requisitos documentados en HU-08 y HU-09. |
+| Panel analítico | Consultar indicadores por cohorte y exportar reportes. | Funcionalidad prevista para los directores de programa. |
+
+<details>
+<summary><strong>Ver las 10 historias de usuario</strong></summary>
+
+| ID | Historia de usuario |
+|---|---|
+| HU-01 | Como usuario, quiero iniciar sesión con mi correo institucional y contraseña para acceder a las funciones de mi rol. |
+| HU-02 | Como usuario, quiero recuperar mi contraseña mediante un token enviado a mi correo para restablecer mi acceso. |
+| HU-03 | Como administrador, quiero gestionar los roles y permisos para controlar el acceso a las funciones del sistema. |
+| HU-04 | Como docente, quiero registrar la asistencia diaria de mis clases para llevar el control de las inasistencias. |
+| HU-05 | Como docente, quiero registrar las calificaciones parciales para actualizar el rendimiento académico de mis estudiantes. |
+| HU-06 | Como director de programa, quiero visualizar alertas rojas cuando un estudiante supere el 15 % de inasistencias para intervenir a tiempo. |
+| HU-07 | Como director de programa, quiero recibir una alerta amarilla cuando el promedio esté entre 3.0 y 3.4, inclusive, y la inasistencia no supere el 15 %, para citar al estudiante a asesoría. |
+| HU-08 | Como estudiante en riesgo, quiero solicitar una tutoría académica desde el portal móvil para recibir apoyo antes de los parciales. |
+| HU-09 | Como tutor o psicólogo, quiero agendar y confirmar citas de acompañamiento para hacer seguimiento a los estudiantes asignados. |
+| HU-10 | Como director, quiero exportar reportes de retención y deserción en PDF o Excel para presentarlos a la Decanatura. |
+
+Los escenarios **Dado / Cuando / Entonces** están en [Casos de uso y criterios de aceptación](docs/casos_uso.md).
+
+</details>
+
+## Arquitectura
+
+La aplicación arranca en `SateApplication`. El controlador busca al estudiante por su ID y pide al gestor que evalúe el riesgo. Si corresponde generar una alerta, la fábrica crea el objeto y el controlador lo convierte en una respuesta.
+
+| Paquete | Responsabilidad |
+|---|---|
+| `model` | Representa al estudiante, el registro de asistencia y la alerta. |
+| `repository` | Guarda estudiantes en memoria y permite buscarlos por ID. |
+| `service` | Evalúa la inasistencia y el promedio para determinar el resultado. |
+| `factory` | Crea alertas rojas o amarillas y registra la fecha de generación. |
+| `controller` | Valida los datos de entrada y coordina la búsqueda y la evaluación. |
+| `view` | Define el DTO que contiene los datos de la alerta de respuesta. |
+
+## Pruebas y entrega continua
+
+Para ejecutar las pruebas con JUnit 5:
+
+```bash
+mvn test
+```
+
+| Clase de prueba | Comportamiento que comprueba |
+|---|---|
+| `EvaluadorInasistenciaTest` | Distingue entre alcanzar el 15 % de inasistencia y superarlo. |
+| `EstudianteRepositoryTest` | Recupera un estudiante guardado y devuelve un resultado vacío si el ID no existe. |
+| `GestorAlertasTest` | Comprueba las alertas por promedio, la prioridad de la roja y el caso sin alerta. |
+
+En GitHub Actions, **CI** ejecuta las pruebas. Al subir cambios a `main`, **CD** prueba el proyecto, genera el JAR, lo ejecuta y lo publica para descarga.
+
+## Documentación
+
+| Si quieres conocer… | Consulta |
+|---|---|
+| La organización del equipo | [Acta de constitución](docs/acta_constitucion.md) |
+| Los requisitos y el flujo de actividades | [Casos de uso y criterios de aceptación](docs/casos_uso.md) |
+| Las entidades y sus relaciones | [Modelo de dominio](docs/modelo_dominio.md) · [Diagrama de clases](docs/diagrama_clases.md) |
+| Las interacciones y el despliegue previstos | [Diagrama de secuencia](docs/secuencia.md) · [Diagrama de despliegue](docs/despliegue.md) |
+| Las decisiones de arquitectura | [ADR-0001 · MVC](docs/adr/0001-patron-mvc.md) · [ADR-0002 · Repository y Factory](docs/adr/0002-patrones-gof.md) |
+
+## Nuestra visión como equipo
+
+> Queremos crear una herramienta sencilla y útil que ayude a que ningún estudiante de la UNIAJC se quede sin apoyo cuando lo necesite. Como grupo, nuestro objetivo es aprender a trabajar como un equipo real de desarrollo y entregar un sistema bien hecho del que nos sintamos orgullosos.
+>
+> — System 4
