@@ -1,4 +1,4 @@
-mermaid 
+```mermaid
 classDiagram
  %% Relaciones del Dominio SATE-UNIAJC 
     Estudiante "1" -- "1..*" RegistroAsistencia : registra 
@@ -60,3 +60,4 @@ class GestorAlertas {
 class ServicioNotificacion { 
 +enviarNotificacion(Alerta alerta) boolean 
 }
+```
