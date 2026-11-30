@@ -1,5 +1,8 @@
 # Nombre del equipo System 4
 
+[![Integración continua](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/ci.yml)
+[![Entrega continua](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml/badge.svg?branch=main)](https://github.com/darwingho511-tech/PROYECTO_ING_SOFTWARE/actions/workflows/cd.yml)
+
 
 Logo de equipo:
 
@@ -46,7 +49,7 @@ HU-06
 Como director de programa, quiero visualizar alertas rojas cuando un estudiante supere el 15% de inasistencias, para intervenir preventivamente.
 
 HU-07 
-Como director, quiero recibir alertas amarillas por estudiantes con promedio ponderado inferior a 3.0, para citarlos a asesoría.
+Como director de programa, quiero recibir una alerta amarilla cuando un estudiante tenga un promedio entre 3.0 y 3.4, inclusive, y su inasistencia no supere el 15 %, para citarlo a asesoría académica.
 
 HU-08 
 Como estudiante en riesgo, quiero solicitar una tutoría académica desde el portal móvil, para recibir apoyo antes de los parciales.
@@ -59,4 +62,25 @@ Como director, quiero exportar reportes estadísticos de retención y deserción
 
 <img width="382" height="382" alt="Caso Sate-uniajc" src="https://github.com/user-attachments/assets/ca874b05-2c97-428c-8181-1b86f39a5133" />
 <img width="758" height="577" alt="Diagrama de actividades drawio" src="https://github.com/user-attachments/assets/748088bc-9888-43cc-ac3f-f37d63fcdf10" />
+
+## Cómo probar y ejecutar SATE-UNIAJC
+
+Desde la carpeta que contiene `pom.xml`, usa Java 17 y Maven para ejecutar
+las pruebas y generar el JAR:
+
+```bash
+mvn clean package
+```
+
+Ejecuta la demostración por consola:
+
+```bash
+java -jar target/proyecto-ing-software-1.0-SNAPSHOT.jar
+```
+
+La salida esperada es `Ana - Resultado: ROJA`. Ana faltó a 4 de 20 clases:
+su 20 % de inasistencia supera el umbral del 15 %.
+
+Los escenarios de aceptación y los diagramas se encuentran en
+[Casos de uso](docs/casos_uso.md).
 
