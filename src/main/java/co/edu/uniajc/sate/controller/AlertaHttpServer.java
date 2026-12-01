@@ -2,6 +2,7 @@ package co.edu.uniajc.sate.controller;
 
 import co.edu.uniajc.sate.model.Estudiante;
 import co.edu.uniajc.sate.repository.EstudianteRepository;
+import co.edu.uniajc.sate.repository.EstudianteRepositoryEnMemoria;
 import co.edu.uniajc.sate.service.GestorAlertas;
 import co.edu.uniajc.sate.view.AlertaResponse;
 import com.sun.net.httpserver.HttpExchange;
@@ -29,7 +30,7 @@ public class AlertaHttpServer {
         }
 
         int puerto = Integer.parseInt(config.getProperty("server.port", "8080"));
-        EstudianteRepository repositorio = new EstudianteRepository();
+        EstudianteRepository repositorio = new EstudianteRepositoryEnMemoria();
         repositorio.guardar(new Estudiante(1L, "S001", "Ana", 3.2));
 
         EstudianteController controlador =

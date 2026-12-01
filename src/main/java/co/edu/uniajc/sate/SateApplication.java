@@ -3,12 +3,13 @@ package co.edu.uniajc.sate;
 import co.edu.uniajc.sate.controller.EstudianteController;
 import co.edu.uniajc.sate.model.Estudiante;
 import co.edu.uniajc.sate.repository.EstudianteRepository;
+import co.edu.uniajc.sate.repository.EstudianteRepositoryEnMemoria;
 import co.edu.uniajc.sate.service.GestorAlertas;
 import co.edu.uniajc.sate.view.AlertaResponse;
 
 public class SateApplication {
     public static void main(String[] args) {
-        EstudianteRepository repositorio = new EstudianteRepository();
+        EstudianteRepository repositorio = new EstudianteRepositoryEnMemoria();
         EstudianteController controlador =
                 new EstudianteController(repositorio, new GestorAlertas());
 
