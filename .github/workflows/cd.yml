@@ -25,6 +25,9 @@ jobs:
       - name: Ejecutar el JAR
         run: java -jar target/proyecto-ing-software-1.0-SNAPSHOT.jar
 
+      - name: Desplegar y verificar el JAR en staging efímero
+        run: bash scripts/verificar-staging.sh target/proyecto-ing-software-1.0-SNAPSHOT.jar
+
       - name: Publicar el JAR para descarga
         uses: actions/upload-artifact@v4
         with:

@@ -1,39 +1,27 @@
-# Modelo Conceptual del Dominio - SATE-UNIAJC
+# Modelo de dominio
 
 ```mermaid
 classDiagram
-    Estudiante "1" -- "*" Alerta : genera
-    Estudiante "1" -- "*" RegistroAsistencia : registra
-    Docente "1" -- "*" Asignatura : dicta
-    Asignatura "1" -- "*" RegistroAsistencia : contiene
-
+    Estudiante "1" --> "0..*" RegistroAsistencia
+    Estudiante "1" --> "0..*" Nota : actividades
+    Estudiante "1" <-- "0..*" Alerta
     class Estudiante {
-        +Long idEstudiante
-        +String codigo
-        +String nombre
-        +double promedioAcumulado
+        codigo
+        nombre
+        promedio
     }
-
-    class Docente {
-        +Long idDocente
-        +String nombre
-        +String correoInstitucional
+    class Nota {
+        actividad
+        valor
     }
-
-    class Asignatura {
-        +Long idAsignatura
-        +String codigoMateria
-        +int totalClasesProgramadas
-    }
-
     class RegistroAsistencia {
-        +Long idRegistro
-        +LocalDate fechaClase
-        +String estado
+        fecha
+        presente
     }
-
     class Alerta {
-        +Long idAlerta
-        +String tipo
-        +LocalDateTime fechaGeneracion
+        tipo
+        fechaGeneracion
     }
+```
+
+Nota es un concepto del dominio representado por una entrada en el mapa de actividades del estudiante.

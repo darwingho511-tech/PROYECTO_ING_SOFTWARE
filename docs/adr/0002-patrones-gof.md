@@ -9,29 +9,17 @@ Para evaluar a un estudiante, el controlador necesita encontrarlo por su ID.
 Cuando la evaluación detecta un riesgo, el sistema debe crear una alerta con
 el estudiante, el tipo de alerta y la fecha de generación.
 
-## Decisión
+## Opciones consideradas
 
-Usamos `EstudianteRepository` para guardar y consultar estudiantes.
-El método `guardar` almacena cada estudiante en un `ConcurrentHashMap` usando
-su ID como clave. `buscarEstudiantePorId` devuelve un `Optional<Estudiante>`
-que queda vacío cuando el ID no existe. Así, el controlador puede buscar
-estudiantes sin conocer la estructura que los almacena.
+1. Consultar el mapa directamente desde el controlador o acceder mediante una interfaz Repository.
+2. Construir las alertas con un condicional centralizado o delegar la creación en fábricas especializadas.
 
-Usamos `AlertaFactory` como fábrica simple. `GestorAlertas` evalúa las reglas
-y decide si corresponde una alerta roja o amarilla. Luego llama a `crearRoja`
-o `crearAmarilla`. La fábrica recibe el ID de la alerta y el estudiante,
-asigna el tipo correspondiente y registra la fecha y hora de creación.
+## Decisión elegida
 
-## Ejemplo
+El controlador recibe la interfaz `EstudianteRepository`. La consola y el servidor inyectan `EstudianteRepositoryEnMemoria`, que encapsula el mapa por ID. En pruebas se puede suministrar un doble con el mismo contrato.
 
-El controlador busca a Ana por su ID. Ana tiene promedio de 3.2 y registra
-4 faltas en 20 clases. Como su inasistencia alcanza el 20 %, el gestor
-da prioridad a la alerta roja y llama a `crearRoja`. La fábrica devuelve
-una `Alerta` de tipo `ROJA` asociada a Ana.
+`AlertaFactory.evaluar` comprueba la condición y llama al Factory Method `crear`. Los creadores concretos `AlertaRojaFactory` y `AlertaAmarillaFactory` implementan ese método. El gestor recorre la lista en el orden recibido y toma la primera alerta. Para incorporar una regla se añade otro creador y se registra en la lista elegida al construir el gestor.
 
 ## Consecuencias
 
-- El repositorio permite probar el guardado y la búsqueda sin configurar una
-  base de datos. Los registros se pierden al reiniciar la aplicación.
-- La fábrica concentra la asignación del tipo y la fecha. Si cambia el umbral
-  de inasistencia, el ajuste corresponde a la lógica de evaluación.
+Los tests pueden sustituir la persistencia y extender la selección de alertas. Se añaden dos clases concretas y el orden de las reglas pasa a ser significativo. El almacenamiento en memoria se pierde al reiniciar el proceso.

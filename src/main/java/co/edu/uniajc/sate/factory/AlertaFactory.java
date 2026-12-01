@@ -2,19 +2,17 @@ package co.edu.uniajc.sate.factory;
 
 import co.edu.uniajc.sate.model.Alerta;
 import co.edu.uniajc.sate.model.Estudiante;
-import java.time.LocalDateTime;
+import java.util.Optional;
 
-public class AlertaFactory {
-
-    public Alerta crearRoja(Long idAlerta, Estudiante estudiante) {
-        return crear(idAlerta, estudiante, "ROJA");
+public abstract class AlertaFactory {
+    public Optional<Alerta> evaluar(Long id, Estudiante estudiante, int clases, int faltas) {
+        if (aplica(estudiante, clases, faltas)) {
+            return Optional.of(crear(id, estudiante));
+        }
+        return Optional.empty();
     }
 
-    public Alerta crearAmarilla(Long idAlerta, Estudiante estudiante) {
-        return crear(idAlerta, estudiante, "AMARILLA");
-    }
+    protected abstract boolean aplica(Estudiante estudiante, int clases, int faltas);
 
-    private Alerta crear(Long idAlerta, Estudiante estudiante, String tipo) {
-        return new Alerta(idAlerta, estudiante, tipo, LocalDateTime.now());
-    }
+    protected abstract Alerta crear(Long id, Estudiante estudiante);
 }
