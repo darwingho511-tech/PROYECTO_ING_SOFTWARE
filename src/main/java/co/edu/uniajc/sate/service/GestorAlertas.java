@@ -1,24 +1,26 @@
 package co.edu.uniajc.sate.service;
 
 import co.edu.uniajc.sate.factory.AlertaFactory;
+import co.edu.uniajc.sate.factory.AlertaRojaFactory;
+import co.edu.uniajc.sate.factory.AlertaAmarillaFactory;
 import co.edu.uniajc.sate.model.Alerta;
 import co.edu.uniajc.sate.model.Estudiante;
+import java.util.List;
 import java.util.Optional;
 
 public class GestorAlertas {
-    private final EvaluadorInasistencia evaluador = new EvaluadorInasistencia();
-    private final AlertaFactory fabrica = new AlertaFactory();
+    private final List<AlertaFactory> reglas;
 
-    public Optional<Alerta> procesarEstudiante(Long idAlerta, Estudiante estudiante,
-                                               int totalClases, int inasistencias) {
-        if (evaluador.evaluarAlertaRoja(totalClases, inasistencias)) {
-    return Optional.of(fabrica.crearRoja(idAlerta, estudiante));
-}
+    public GestorAlertas() {
+        this(List.of(new AlertaRojaFactory(), new AlertaAmarillaFactory()));
+    }
 
-if (estudiante.getPromedioAcumulado() < 3.0) {
-    return Optional.of(fabrica.crearAmarilla(idAlerta, estudiante));
-}
+    public GestorAlertas(List<AlertaFactory> reglas) {
+        this.reglas = List.copyOf(reglas);
+    }
 
-return Optional.empty();
+    public Optional<Alerta> procesarEstudiante(Long id, Estudiante estudiante, int clases, int faltas) {
+        return reglas.stream().map(regla -> regla.evaluar(id, estudiante, clases, faltas))
+                .flatMap(Optional::stream).findFirst();
     }
 }

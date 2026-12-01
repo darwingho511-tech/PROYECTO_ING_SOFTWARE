@@ -1,35 +1,21 @@
-# Diagrama de Secuencia - SATE-UNIAJC
+# Registro de una nota y evaluación
 
 ```mermaid
 sequenceDiagram
-autonumber
-actor Docente as Docente / Sistema
-participant Controller as EstudianteController
-participant Gestor as GestorAlertas
-participant Evaluador as Evaluador Inasistencia
-participant Notificador as ServicioNotificacion
-participant Repo as Estudiante Repository
-participant AlertaRepo as AlertaRepository
-
-Docente->>Controller: registrarAsistencia (idEstudiante, fecha, esPresente)
-Controller->>Repo: buscarEstudiantePorId(idEstudiante)
-Repo-->>Controller: objetoEstudiante
-Controller->>Gestor: procesarEstudiante(objetoEstudiante)
-activate Gestor
-Gestor->>Evaluador: evaluarAlertaRoja(totalClases, inasistencias)
-activate Evaluador
-Evaluador-->>Gestor: boolean (true Alerta Roja)
-deactivate Evaluador
-alt Requiere Generar Alerta
-    Gestor->>AlertaRepo: guardar(alerta)
-    activate AlertaRepo
-    AlertaRepo-->>Gestor: confirmacionGuardado
-    deactivate AlertaRepo
-end
-Gestor->>Notificador: enviarNotificacion(nuevaAlerta)
-activate Notificador
-Notificador-->>Gestor: exitoNotificacion(true)
-deactivate Notificador
-Gestor-->>Controller: listaAlertasGeneradas
-deactivate Gestor
-Controller-->>Docente: Respuesta HTTP 200 (OK + Alertas)
+    actor D as Docente
+    participant H as API HTTP
+    participant C as EstudianteController
+    participant R as Repository
+    participant G as GestorAlertas
+    D->>H: POST /api/notas
+    H->>C: registrarNota(id, actividad, nota)
+    C->>R: buscarEstudiantePorId(id)
+    R-->>C: Estudiante
+    C->>C: Actualizar nota del estudiante
+    C->>R: guardar(estudiante)
+    C->>G: procesarEstudiante(idAlerta, estudiante, clases, faltas)
+    G->>G: Evaluar creadores en orden de prioridad
+    G-->>C: Optional de Alerta
+    C-->>H: Optional de AlertaResponse
+    H-->>D: HTTP 200 con resultado JSON
+```

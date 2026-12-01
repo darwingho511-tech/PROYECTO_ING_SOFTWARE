@@ -7,9 +7,13 @@
 
 SATE evalúa la asistencia y el promedio de los estudiantes para generar alertas
 académicas. El sistema debe poder aplicar las mismas reglas desde la demostración
-por consola y desde la API REST prevista en el proyecto.
+por consola y desde la API REST local.
 
-## Decisión
+## Opciones consideradas
+
+Concentrar la validación, el cálculo y la salida en el handler HTTP, o separar modelo, vista y controlador para reutilizar la evaluación desde la consola.
+
+## Decisión elegida
 
 Adoptamos el patrón Modelo-Vista-Controlador (MVC) para distribuir las
 responsabilidades de la aplicación.
@@ -31,6 +35,5 @@ se superó el límite del 15 %. El controlador convierte la alerta en
 ## Consecuencias
 
 Podemos probar las reglas académicas con JUnit sin iniciar una interfaz ni un
-servidor web. Cuando se incorpore la ruta HTTP, esta podrá reutilizar el
-controlador. Como contrapartida, agregar un campo a la respuesta exige revisar
+servidor web. La ruta HTTP y la consola reutilizan el controlador. Como contrapartida, agregar un campo a la respuesta exige revisar
 la conversión entre `Alerta` y `AlertaResponse`.

@@ -2,9 +2,7 @@ name: Integración continua (CI) - SATE UNIAJC
 
 on:
   push:
-    branches: [main, develop, 'feature/**']
   pull_request:
-    branches: [main, develop]
 
 jobs:
   pruebas:
@@ -22,3 +20,9 @@ jobs:
 
       - name: Compilar y ejecutar pruebas
         run: mvn clean test
+
+      - name: Ensayar el registro académico por HTTP en el PR
+        if: github.event_name == 'pull_request'
+        run: |
+          mvn --batch-mode package -DskipTests
+          bash scripts/verificar-staging.sh target/proyecto-ing-software-1.0-SNAPSHOT.jar

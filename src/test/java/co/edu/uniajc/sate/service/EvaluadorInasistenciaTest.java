@@ -16,9 +16,9 @@ class EvaluadorInasistenciaTest {
     void activaAlertaCuandoLaInasistenciaSuperaElQuincePorCiento() {
         assertTrue(evaluador.evaluarAlertaRoja(20, 4));
     }
-    
+
     @Test
-void noActivaAlertaPorInasistenciaCuandoNoHayClases() {
-    assertFalse(evaluador.evaluarAlertaRoja(0, 0));
-}
+    void noActivaAlertaPorInasistenciaCuandoNoHayClases() {
+        assertFalse(evaluador.evaluarAlertaRoja(0, 0));
+    }
 }

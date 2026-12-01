@@ -10,6 +10,10 @@ import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.URLDecoder;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,66 +21,75 @@ import java.util.NoSuchElementException;
 import java.util.Properties;
 
 public class AlertaHttpServer {
-    private static final String RUTA = "/api/evaluaciones";
-
     public static void main(String[] args) throws IOException {
-        Properties config = new Properties();
-        try (var archivo = AlertaHttpServer.class
-                .getResourceAsStream("/application.properties")) {
-            if (archivo == null) {
-                throw new IOException("Falta application.properties");
-            }
-            config.load(archivo);
-        }
-
+        Properties config = configuracion();
         int puerto = Integer.parseInt(config.getProperty("server.port", "8080"));
         EstudianteRepository repositorio = new EstudianteRepositoryEnMemoria();
         repositorio.guardar(new Estudiante(1L, "S001", "Ana", 3.2));
-
-        EstudianteController controlador =
-                new EstudianteController(repositorio, new GestorAlertas());
-
-        HttpServer servidor = HttpServer.create(
-                new InetSocketAddress("127.0.0.1", puerto), 0);
-        servidor.createContext(RUTA, solicitud -> atender(solicitud, controlador));
+        EstudianteController controlador = new EstudianteController(repositorio, new GestorAlertas());
+        HttpServer servidor = HttpServer.create(new InetSocketAddress("127.0.0.1", puerto), 0);
+        servidor.createContext("/api/", solicitud -> atender(solicitud, controlador));
         servidor.start();
-
-        System.out.println(config.getProperty("app.name", "SATE-UNIAJC")
-                + " disponible en http://127.0.0.1:" + puerto + RUTA);
+        System.out.println(config.getProperty("app.name") + " en http://127.0.0.1:" + puerto);
     }
 
-    private static void atender(HttpExchange solicitud, EstudianteController controlador)
-            throws IOException {
+    private static Properties configuracion() throws IOException {
+        Properties config = new Properties();
+        try (var archivo = AlertaHttpServer.class.getResourceAsStream("/application.properties")) {
+            if (archivo == null) throw new IOException("Falta application.properties");
+            config.load(archivo);
+        }
+        return config;
+    }
+
+    private static void atender(HttpExchange solicitud, EstudianteController controlador) throws IOException {
         try {
-            if (!RUTA.equals(solicitud.getRequestURI().getPath())) {
-                responder(solicitud, 404, "{\"error\":\"Ruta no encontrada\"}");
-                return;
-            }
             if (!"POST".equals(solicitud.getRequestMethod())) {
                 solicitud.getResponseHeaders().set("Allow", "POST");
-                responder(solicitud, 405, "{\"error\":\"Utiliza el método POST\"}");
+                responder(solicitud, 405, "{\"error\":\"Utiliza POST\"}");
                 return;
             }
-
-            Map<String, String> datos = leerParametros(
-                    solicitud.getRequestURI().getRawQuery());
-
-            long id = Long.parseLong(datos.get("idEstudiante"));
-            int clases = Integer.parseInt(datos.get("totalClases"));
-            int faltas = Integer.parseInt(datos.get("inasistencias"));
-
-            String resultado = controlador.evaluarEstudiante(id, clases, faltas)
-                    .map(AlertaHttpServer::convertirAJson)
-                    .orElse("{\"alerta\":null}");
-
-            responder(solicitud, 200, resultado);
-        } catch (IllegalArgumentException e) {
-            responder(solicitud, 400, "{\"error\":\"Revisa el ID y los datos de asistencia\"}");
+            ejecutar(solicitud, controlador);
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            responder(solicitud, 400, "{\"error\":\"Datos inválidos\"}");
         } catch (NoSuchElementException e) {
-            responder(solicitud, 404, "{\"error\":\"Estudiante no encontrado\"}");
+            responder(solicitud, 404, "{\"error\":\"Estudiante o ruta no encontrados\"}");
         } finally {
             solicitud.close();
         }
+    }
+
+    private static void ejecutar(HttpExchange solicitud, EstudianteController controlador) throws IOException {
+        var uri = solicitud.getRequestURI();
+        var datos = leerParametros(uri.getRawQuery());
+        String ruta = uri.getPath();
+        if (!java.util.Set.of("/api/notas", "/api/asistencias", "/api/evaluaciones").contains(ruta)) {
+            throw new NoSuchElementException();
+        }
+        long id = Long.parseLong(requerido(datos, "idEstudiante"));
+        Optional<AlertaResponse> alerta = switch (ruta) {
+            case "/api/notas" -> controlador.registrarNota(id, requerido(datos, "actividad"),
+                    Double.parseDouble(requerido(datos, "nota")));
+            case "/api/asistencias" -> controlador.registrarAsistencia(id, LocalDate.parse(requerido(datos, "fecha")),
+                    presente(requerido(datos, "presente")));
+            default -> controlador.evaluarEstudiante(id, Integer.parseInt(requerido(datos, "totalClases")),
+                    Integer.parseInt(requerido(datos, "inasistencias")));
+        };
+        responder(solicitud, 200, alerta.map(AlertaHttpServer::convertirAJson).orElse("{\"alerta\":null}"));
+    }
+
+    private static String requerido(Map<String, String> datos, String clave) {
+        String valor = datos.get(clave);
+        if (valor == null || valor.isBlank()) throw new IllegalArgumentException(clave);
+        return valor;
+    }
+
+    private static boolean presente(String valor) {
+        return switch (valor) {
+            case "true" -> true;
+            case "false" -> false;
+            default -> throw new IllegalArgumentException("presente");
+        };
     }
 
     private static Map<String, String> leerParametros(String consulta) {
@@ -84,7 +97,7 @@ public class AlertaHttpServer {
         if (consulta != null) {
             for (String parametro : consulta.split("&")) {
                 String[] partes = parametro.split("=", 2);
-                if (partes.length != 2 || datos.putIfAbsent(partes[0], partes[1]) != null) {
+                if (partes.length != 2 || datos.putIfAbsent(partes[0], URLDecoder.decode(partes[1], StandardCharsets.UTF_8)) != null) {
                     throw new IllegalArgumentException("Parámetro inválido");
                 }
             }
